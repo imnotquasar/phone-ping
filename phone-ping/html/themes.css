@@ -1,0 +1,18 @@
+:root {
+    --tpl-bg: #f4f4f5;
+    --tpl-card: #ffffff;
+    --tpl-text: #09090b;
+    --tpl-muted: #71717a;
+    --tpl-border: rgba(0,0,0,0.08);
+    --accent: #0077cc;
+    --accent2: #00b896;
+}
+[data-theme="dark"] {
+    --tpl-bg: #06090f;
+    --tpl-card: #0c1219;
+    --tpl-text: #c8dde8;
+    --tpl-muted: #4a6070;
+    --tpl-border: rgba(0,180,255,0.12);
+    --accent: #00b4ff;
+    --accent2: #00ffd0;
+}

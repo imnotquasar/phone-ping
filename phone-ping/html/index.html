@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ping</title>
+  <!-- themes.css primero — define --tpl-bg, --tpl-card, --tpl-text, --tpl-muted, --tpl-border, --accent, --accent2 -->
+  <link rel="stylesheet" href="./themes.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- Navigation header -->
+    <header class="header">
+      <div class="app-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="2"/>
+          <path d="M6 12a6 6 0 1 0 12 0 6 6 0 0 0-12 0"/>
+          <path d="M2 12a10 10 0 1 0 20 0 10 10 0 0 0-20 0"/>
+        </svg>
+      </div>
+      <div class="header-text">
+        <h1 class="app-title">Ping</h1>
+        <p class="app-sub">LOCATION TRACKER</p>
+      </div>
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        Online
+      </div>
+    </header>
+
+    <!-- Radar -->
+    <div class="radar-wrap">
+      <svg class="radar" viewBox="0 0 140 140">
+        <defs>
+          <!-- El accent cambia con el tema gracias a CSS custom property en stop-color -->
+          <radialGradient id="sg" cx="50%" cy="50%" r="50%">
+            <stop offset="0%"   stop-color="var(--accent)" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle class="ring" cx="70" cy="70" r="64"/>
+        <circle class="ring" cx="70" cy="70" r="46"/>
+        <circle class="ring" cx="70" cy="70" r="28"/>
+        <circle class="ring" cx="70" cy="70" r="10"/>
+        <line class="cross" x1="70" y1="6"  x2="70"  y2="134"/>
+        <line class="cross" x1="6"  y1="70" x2="134" y2="70"/>
+        <g class="sweep">
+          <path d="M70,70 L70,6 A64,64 0 0,1 134,70 Z" fill="url(#sg)"/>
+          <line class="sweep-line" x1="70" y1="70" x2="70" y2="6" stroke-width="1.5" stroke-opacity="0.85"/>
+        </g>
+        <circle class="blip"       cx="98" cy="38" r="3.5"/>
+        <circle class="blip blip2" cx="52" cy="88" r="2.5"/>
+      </svg>
+    </div>
+
+    <!-- Send section -->
+    <p class="section-label">SEND PING</p>
+    <div class="card send-card">
+      <div class="input-row">
+        <input id="ping-input" class="ios-input" type="number"
+               placeholder="Player ID" min="1" autocomplete="off"/>
+        <button id="btn-send" class="send-btn" aria-label="Send">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+      <div class="card-footer">Request another player's location on the map</div>
+    </div>
+
+    <!-- Activity section -->
+    <div class="section-row">
+      <p class="section-label" style="margin-bottom:0">ACTIVITY</p>
+      <button id="btn-clear" class="link-btn">Clear</button>
+    </div>
+    <div class="card log-card">
+      <div id="ping-log" class="log">
+        <div class="log-empty">No recent activity</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Incoming ping bottom sheet -->
+  <div id="incoming-overlay" class="incoming-overlay">
+    <div class="incoming-sheet">
+      <div class="sheet-handle"></div>
+      <div class="incoming-top">
+        <div class="incoming-avatar" id="incoming-avatar">?</div>
+        <div class="incoming-info">
+          <div class="incoming-name" id="incoming-name">Player</div>
+          <div class="incoming-sub"  id="incoming-sub">Requests your location</div>
+        </div>
+        <span class="ping-badge">PING</span>
+      </div>
+      <div class="incoming-actions">
+        <button id="btn-accept" class="btn-accept">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+               width="16" height="16">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          Accept
+        </button>
+        <button id="btn-reject" class="btn-reject">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+               width="16" height="16">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6"  y1="6" x2="18" y2="18"/>
+          </svg>
+          Decline
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__qsBridgeReady = new Promise((resolve, reject) => {
+      const s = document.createElement('script')
+      s.src = 'https://cfx-nui-qs-smartphone/web/build/bridge/qs-phone-bridge.js'
+      s.onload = resolve
+      s.onerror = () => reject(new Error('bridge_unavailable'))
+      document.head.appendChild(s)
+    })
+  </script>
+  <script src="main.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
